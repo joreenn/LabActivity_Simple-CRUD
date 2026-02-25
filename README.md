@@ -1,69 +1,95 @@
 # User Management System
 
-A simple PHP-based user management system with login, dashboard, and CRUD operations.
+A simple, modern **PHP + MySQL** User Management System built with Bootstrap 5.
 
 ## Features
 
-- ✅ User authentication (Login/Logout)
-- ✅ Session-based access control
-- ✅ Dashboard with user list
-- ✅ DataTables integration (search, sort, pagination)
-- ✅ Update user information via Bootstrap modal
-- ✅ Delete users with confirmation
-- ✅ Responsive Bootstrap UI
-- ✅ Secure (prepared statements, password hashing)
+- 🔐 Secure login with session management
+- 👥 Full CRUD — Create, Read, Update, Delete users
+- 📋 DataTables with search, sort & pagination
+- 📊 Dashboard with user stats
+- 🎨 Modern UI with gradient navbar, stat cards & toast notifications
+- 📱 Fully responsive layout
+- 🔒 Password hashing with `password_hash()`
+- 🛡️ SQL injection prevention via prepared statements
 
-## Technologies Used
+## Tech Stack
 
-- PHP 7.4+
-- MySQL
-- Bootstrap 5
-- DataTables
-- jQuery
+| Layer    | Technology              |
+|----------|-------------------------|
+| Backend  | PHP 8+                  |
+| Database | MySQL (via MySQLi)      |
+| Frontend | Bootstrap 5, Font Awesome 6 |
+| Tables   | DataTables 1.13         |
+| Fonts    | Google Fonts — Inter    |
 
-## Setup Instructions
+## Getting Started
 
-1. **Import Database**
-   - Create a MySQL database named `user_management`
-   - Import the provided SQL schema or create tables manually
+### Requirements
 
-2. **Configure Database**
-   - Update `db.php` with your database credentials
+- [XAMPP](https://www.apachefriends.org/) (Apache + MySQL + PHP)
 
-3. **Run the Application**
+### Setup
+
+1. Clone the repository into your XAMPP `htdocs` folder:
    ```bash
-   php -S localhost:8000
+   git clone https://github.com/joreenn/simple-crud-activity.git cst5
    ```
 
-4. **Login Credentials**
-   - Email: john@example.com
-   - Password: password123
+2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 
-## File Structure
+3. Open your browser and run the database setup:
+   ```
+   http://localhost/cst5/setup.php
+   ```
+   This creates the database, table, and a default admin account.
+
+4. Log in at:
+   ```
+   http://localhost/cst5/login.php
+   ```
+
+### Default Credentials
+
+| Field    | Value             |
+|----------|-------------------|
+| Email    | admin@admin.com   |
+| Password | admin123          |
+
+> ⚠️ **Delete `setup.php`** after the first run.
+
+## Database
+
+- **Database:** `user_management`
+- **Table:** `users`
+
+| Column           | Type         |
+|------------------|--------------|
+| id               | INT (PK, AI) |
+| full_name        | VARCHAR(100) |
+| email            | VARCHAR(100) |
+| password         | VARCHAR(255) |
+| address          | TEXT         |
+| age              | INT          |
+| date_of_birth    | DATE         |
+| contact_number   | VARCHAR(20)  |
+| created_at       | TIMESTAMP    |
+
+## Project Structure
 
 ```
+cst5/
 ├── index.php           # Redirects to login
-├── login.php           # User login page
-├── dashboard.php       # Main dashboard with user list
-├── edit_user.php       # Update user handler
-├── delete_user.php     # Delete user handler
-├── logout.php          # Logout handler
-└── db.php             # Database connection
+├── login.php           # Login page
+├── logout.php          # Session destroy & redirect
+├── dashboard.php       # Main dashboard (user list + stats)
+├── register_user.php   # Handles new user registration POST
+├── edit_user.php       # Handles user update POST
+├── delete_user.php     # Handles user deletion
+├── setup.php           # One-time DB & seed setup
+└── db.php              # Database connection config
 ```
-
-## Security Features
-
-- Session protection on all pages
-- Prepared statements to prevent SQL injection
-- Password hashing with PHP's password_hash()
-- Input validation and sanitization
-
-## Requirements
-
-- PHP 7.4 or higher
-- MySQL 5.7 or higher
-- Apache/Nginx or PHP built-in server
 
 ## License
 
-MIT License
+MIT

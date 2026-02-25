@@ -1,15 +1,27 @@
-# Temporary and setup files
-setup_database.php
-test_login.php
-fix_passwords.php
+# Dependencies & package managers
+/vendor/
+/node_modules/
 
-# IDE and editor files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Environment & config files with secrets
+.env
+.env.*
+config.local.php
 
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# PHP error logs
+*.log
+error_log
+
+# Compiled / cache
+*.cache
+*.tmp
