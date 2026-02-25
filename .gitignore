@@ -1,0 +1,15 @@
+# Temporary and setup files
+setup_database.php
+test_login.php
+fix_passwords.php
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
